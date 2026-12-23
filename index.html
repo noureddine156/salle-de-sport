@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="FitTrack - Suivez vos entraînements, vos calories et vos objectifs sportifs.">
+  <title>FitSport — Votre espace sportif</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="FitTrack accueil">
+        <span class="brand-mark">FS</span><span>fit<span class="brand-light">Sports</span>
+      </a>
+      <div class="side-label">MENU PRINCIPAL</div>
+      <nav class="nav-menu" aria-label="Navigation principale">
+        <button class="nav-link active" data-page="dashboard"><span>▦</span> Tableau de bord</button>
+        <button class="nav-link" data-page="workouts"><span>◈</span> Entraînements</button>
+        <button class="nav-link" data-page="goals"><span>◎</span> Mes objectifs</button>
+        <button class="nav-link" data-page="history"><span>◷</span> Historique</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="coach-card">
+          <div class="coach-icon">✦</div>
+          <strong>Reste motivé !</strong>
+          <p>Chaque petit effort te rapproche de ton objectif.</p>
+          <div class="coach-line"><span></span></div>
+          <small>Un pas à la fois 💪</small>
+        </div>
+        <button class="nav-link" data-page="profile"><span>⚙</span> Mon profil</button>
+        <div class="user-mini">
+          <div class="avatar" id="sideAvatar">U</div>
+          <div><strong id="sideName">Utilisateur</strong><small>Membre FitTrack</small></div>
+          <span class="more">•••</span>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="Ouvrir le menu">☰</button>
+        <div class="breadcrumb">Espace personnel <span>/</span> <strong id="pageCrumb">Tableau de bord</strong></div>
+        <div class="top-actions">
+          <span class="today-label" id="todayLabel"></span>
+          <button class="icon-button" id="themeToggle" aria-label="Changer le thème" title="Changer le thème">☼</button>
+          <div class="avatar top-avatar" id="topAvatar">U</div>
+        </div>
+      </header>
+
+      <section class="page active" id="page-dashboard">
+        <div class="welcome-row">
+          <div><p class="eyebrow">VOTRE ESPACE SPORTIF</p><h1>Bonjour, <span id="welcomeName">Champion</span> <span class="wave">👋</span></h1><p class="muted">Prêt à dépasser tes limites aujourd'hui ?</p></div>
+          <button class="primary-button" data-open-workout>＋ Ajouter un entraînement</button>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card purple-card"><div class="stat-top"><span>Calories brûlées</span><span class="stat-icon">♨</span></div><div class="stat-value"><strong id="dashCalories">0</strong><small>kcal</small></div><div class="stat-foot"><span class="dot green-dot"></span> Total enregistré</div><div class="sparkline purple-spark"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Temps d'activité</span><span class="stat-icon green-icon">◷</span></div><div class="stat-value"><strong id="dashMinutes">0</strong><small>min</small></div><div class="stat-foot">Cette semaine</div><div class="mini-bars"><i style="height:35%"></i><i style="height:60%"></i><i style="height:45%"></i><i style="height:80%"></i><i style="height:55%"></i><i style="height:95%"></i><i style="height:68%"></i></div></article>
+          <article class="stat-card"><div class="stat-top"><span>Entraînements</span><span class="stat-icon orange-icon">✦</span></div><div class="stat-value"><strong id="dashSessions">0</strong><small>séances</small></div><div class="stat-foot">Au total</div><div class="stat-trend">Continue comme ça ! <span>↗</span></div></article>
+        </div>
+
+        <div class="content-grid">
+          <article class="panel activity-panel">
+            <div class="panel-heading"><div><h2>Activité de la semaine</h2><p class="muted">Tes calories brûlées par jour</p></div><span class="period-pill">7 derniers jours</span></div>
+            <div class="chart-wrap"><div class="chart-y"><span>600</span><span>400</span><span>200</span><span>0</span></div><div class="chart-area"><div class="chart-grid"><i></i><i></i><i></i><i></i></div><div class="bars" id="weeklyChart"></div><div class="chart-x"><span>Lun</span><span>Mar</span><span>Mer</span><span>Jeu</span><span>Ven</span><span>Sam</span><span>Dim</span></div></div></div>
+          </article>
+          <article class="panel goal-panel">
+            <div class="panel-heading"><div><h2>Objectif quotidien</h2><p class="muted">Calories à brûler</p></div><span class="goal-icon">◎</span></div>
+            <div class="goal-ring" id="goalRing"><div><strong id="goalPercent">0%</strong><small>complété</small></div></div>
+            <div class="goal-numbers"><div><strong id="goalBurned">0</strong><small>Brûlées</small></div><div><strong id="goalTarget">500</strong><small>Objectif (kcal)</small></div></div>
+            <button class="text-button" data-page-link="goals">Voir mes objectifs <span>→</span></button>
+          </article>
+        </div>
+
+        <article class="panel recent-panel">
+          <div class="panel-heading"><div><h2>Derniers entraînements</h2><p class="muted">Tes activités récentes</p></div><button class="text-button" data-page-link="history">Tout voir <span>→</span></button></div>
+          <div class="table-wrap"><table><thead><tr><th>ACTIVITÉ</th><th>DATE</th><th>DURÉE</th><th>CALORIES</th><th>STATUT</th></tr></thead><tbody id="recentRows"><tr class="empty-row"><td colspan="5">Aucun entraînement pour le moment. Ajoute ta première séance !</td></tr></tbody></table></div>
+        </article>
+      </section>
+
+      <section class="page" id="page-workouts">
+        <div class="page-heading"><div><p class="eyebrow">BOUGE À TON RYTHME</p><h1>Mes entraînements</h1><p class="muted">Enregistre tes séances et garde une trace de tes efforts.</p></div><button class="primary-button" data-open-workout>＋ Nouvelle séance</button></div>
+        <div class="filter-row"><div class="search-box"><span>⌕</span><input id="workoutSearch" type="search" placeholder="Rechercher une activité..."></div><select id="workoutFilter" aria-label="Filtrer par activité"><option value="all">Toutes les activités</option><option>Course</option><option>Musculation</option><option>Vélo</option><option>Marche</option><option>Yoga</option><option>Natation</option><option>Autre</option></select></div>
+        <div class="workout-list" id="workoutList"></div>
+      </section>
+
+      <section class="page" id="page-goals">
+        <div class="page-heading"><div><p class="eyebrow">CHAQUE JOUR COMPTE</p><h1>Mes objectifs</h1><p class="muted">Définis tes objectifs et avance à ton propre rythme.</p></div></div>
+        <div class="goal-cards">
+          <article class="panel goal-detail"><div class="goal-detail-icon purple-bg">♨</div><h3>Calories quotidiennes</h3><p class="muted">Calories que tu souhaites brûler chaque jour.</p><div class="goal-edit"><input type="number" min="50" max="10000" id="calorieGoalInput" value="500"><span>kcal / jour</span><button class="primary-button small-button" id="saveCalorieGoal">Enregistrer</button></div><div class="progress-track"><span id="calorieProgress"></span></div><small id="calorieProgressText">0% atteint aujourd'hui</small></article>
+          <article class="panel goal-detail"><div class="goal-detail-icon green-bg">◷</div><h3>Activité hebdomadaire</h3><p class="muted">Ton objectif de temps d'activité par semaine.</p><div class="goal-edit"><input type="number" min="10" max="2000" id="minuteGoalInput" value="150"><span>min / semaine</span><button class="primary-button small-button" id="saveMinuteGoal">Enregistrer</button></div><div class="progress-track green-track"><span id="minuteProgress"></span></div><small id="minuteProgressText">0% atteint cette semaine</small></article>
+        </div>
+        <div class="panel tip-panel"><span class="tip-icon">✦</span><div><h3>Le conseil du jour</h3><p class="muted">La régularité est plus importante que l'intensité. Commence avec des objectifs réalistes et augmente-les progressivement. Pense aussi à bien t'hydrater !</p></div></div>
+      </section>
+
+      <section class="page" id="page-history">
+        <div class="page-heading"><div><p class="eyebrow">TES EFFORTS RÉCOMPENSÉS</p><h1>Historique</h1><p class="muted">Retrouve toutes tes séances enregistrées.</p></div><button class="outline-button" id="exportCsv">↓ Exporter CSV</button></div>
+        <div class="history-summary"><div class="panel"><span>Total des séances</span><strong id="historySessions">0</strong></div><div class="panel"><span>Calories brûlées</span><strong id="historyCalories">0 kcal</strong></div><div class="panel"><span>Temps total</span><strong id="historyMinutes">0 min</strong></div></div>
+        <div class="panel"><div class="panel-heading"><h2>Toutes les activités</h2><span class="period-pill" id="historyCount">0 séance</span></div><div class="table-wrap"><table><thead><tr><th>ACTIVITÉ</th><th>DATE</th><th>DURÉE</th><th>CALORIES</th><th></th></tr></thead><tbody id="historyRows"></tbody></table></div></div>
+      </section>
+
+      <section class="page" id="page-profile">
+        <div class="page-heading"><div><p class="eyebrow">VOTRE COMPTE</p><h1>Mon profil</h1><p class="muted">Personnalise ton espace FitTrack.</p></div></div>
+        <div class="panel profile-panel"><div class="profile-avatar" id="profileAvatar">U</div><div><h2 id="profileDisplayName">Utilisateur</h2><p class="muted">Membre FitTrack</p></div><form id="profileForm" class="profile-form"><label for="profileName">Ton prénom</label><input id="profileName" maxlength="30" required placeholder="Ex. Alex"><label for="profileActivity">Activité préférée</label><select id="profileActivity"><option>Course</option><option>Musculation</option><option>Vélo</option><option>Marche</option><option>Yoga</option><option>Natation</option><option>Autre</option></select><button class="primary-button" type="submit">Enregistrer le profil</button></form></div>
+      </section>
+
+      <footer class="footer">© 2026 FitTrack <span>Fais de chaque mouvement une victoire.</span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="workoutModal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-heading"><div><p class="eyebrow">NOUVELLE ACTIVITÉ</p><h2 id="modalTitle">Ajouter un entraînement</h2></div><button class="close-button" id="closeModal" aria-label="Fermer">×</button></div>
+      <form id="workoutForm">
+        <label for="activityType">Type d'activité</label><select id="activityType" required><option value="">Choisir une activité</option><option>Course</option><option>Musculation</option><option>Vélo</option><option>Marche</option><option>Yoga</option><option>Natation</option><option>Autre</option></select>
+        <div class="form-row"><div><label for="workoutDuration">Durée (minutes)</label><input id="workoutDuration" type="number" min="1" max="1440" placeholder="Ex. 45" required></div><div><label for="workoutCalories">Calories (kcal)</label><input id="workoutCalories" type="number" min="1" max="10000" placeholder="Ex. 300" required></div></div>
+        <label for="workoutDate">Date</label><input id="workoutDate" type="date" required>
+        <label for="workoutNote">Note (facultatif)</label><textarea id="workoutNote" rows="3" maxlength="160" placeholder="Comment s'est passée ta séance ?"></textarea>
+        <p class="form-error" id="formError" role="alert"></p>
+        <div class="modal-actions"><button type="button" class="outline-button" id="cancelModal">Annuler</button><button type="submit" class="primary-button">Enregistrer la séance</button></div>
+      </form>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
